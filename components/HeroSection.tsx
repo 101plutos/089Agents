@@ -60,7 +60,7 @@ export default function HeroSection() {
               href="#kontakt"
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white/5 hover:bg-white/10 border border-white/20 hover:border-white/30 text-white font-semibold rounded-xl transition-all"
             >
-              Kostenlose Erstberatung
+              AI Audit anfragen
             </Link>
           </div>
 
@@ -102,8 +102,8 @@ export default function HeroSection() {
               </div>
               <div className="h-px bg-white/10" />
               <div>
-                <div className="text-2xl font-bold text-green-400">ab 900€</div>
-                <div className="text-xs text-gray-400">Einstiegspreis</div>
+                <div className="text-2xl font-bold text-green-400">ab 800€</div>
+                <div className="text-xs text-gray-400">AI Audit Einstieg</div>
               </div>
             </div>
           </div>

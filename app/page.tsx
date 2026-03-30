@@ -2,6 +2,8 @@ import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import ServiceTiers from "@/components/ServiceTiers";
 import FrancescaSection from "@/components/FrancescaSection";
+import ComplianceSection from "@/components/ComplianceSection";
+import TechStackSection from "@/components/TechStackSection";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import {
@@ -275,6 +277,12 @@ export default function HomePage() {
       {/* Francesca Demo Section */}
       <FrancescaSection />
 
+      {/* Compliance & Datenschutz */}
+      <ComplianceSection />
+
+      {/* Tech Stack */}
+      <TechStackSection />
+
       {/* Über mich */}
       <section id="ueber-mich" className="section bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -347,8 +355,8 @@ export default function HomePage() {
                   {[
                     {
                       step: "01",
-                      title: "Discovery Call (kostenlos)",
-                      desc: "30 Minuten: Ich verstehe Ihr Problem und Ihre Ziele.",
+                      title: "AI Readiness Audit (€800)",
+                      desc: "Strukturierte Potenzialanalyse, Compliance-Check und Ihr persönlicher Automatisierungs-Fahrplan.",
                     },
                     {
                       step: "02",
@@ -411,10 +419,10 @@ export default function HomePage() {
               },
               {
                 number: "2",
-                title: "Kostenloses Erstgespräch",
+                title: "AI Readiness Audit (€800)",
                 description:
-                  "30-Minuten-Call: Ich analysiere Ihren konkreten Use Case und sage Ihnen ehrlich, was KI bringen kann – und was nicht.",
-                cta: "Termin buchen →",
+                  "Strukturierte Potenzialanalyse, DSGVO- & EU AI Act-Check und ein konkreter Automatisierungs-Fahrplan – in einer Woche. Das Ergebnis rechtfertigt jeden Folgeauftrag.",
+                cta: "Audit anfragen →",
                 href: "#kontakt",
                 highlight: true,
               },

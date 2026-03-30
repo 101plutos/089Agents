@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 
-type PackageOption = "starter" | "growth" | "retainer" | "";
+type PackageOption = "audit" | "build" | "enterprise" | "managed" | "";
 
 interface FormState {
   name: string;
@@ -96,9 +96,9 @@ export default function ContactForm() {
             <div className="space-y-5">
               {[
                 {
-                  icon: "📅",
-                  title: "Kostenlose Erstberatung",
-                  desc: "30 Minuten, kein Verkaufsgespräch. Ich zeige Ihnen, was für Ihren konkreten Fall möglich ist.",
+                  icon: "🔍",
+                  title: "AI Readiness Audit (€800)",
+                  desc: "Strukturierte Potenzialanalyse, DSGVO- und EU AI Act-Check sowie Ihr persönlicher Automatisierungs-Fahrplan – in einer Woche.",
                 },
                 {
                   icon: "💬",
@@ -235,9 +235,10 @@ export default function ContactForm() {
                     className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all text-gray-700"
                   >
                     <option value="">Paket wählen (optional)</option>
-                    <option value="starter">AI Pilot (900–1.500 €)</option>
-                    <option value="growth">AI Operations (2.500–4.500 €)</option>
-                    <option value="retainer">AI Care & Evolve (600–1.500 €/Monat)</option>
+                    <option value="audit">AI Readiness Audit (800–1.500 €)</option>
+                    <option value="build">Core Automation Build (3.500–6.000 €)</option>
+                    <option value="enterprise">Enterprise Integration (8.000–15.000+ €)</option>
+                    <option value="managed">Managed AI Infrastructure (400–1.200 €/Monat)</option>
                   </select>
                 </div>
 
@@ -276,7 +277,7 @@ export default function ContactForm() {
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      Kostenlose Beratung anfragen
+                      Audit anfragen
                     </>
                   )}
                 </button>

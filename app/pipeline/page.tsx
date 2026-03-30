@@ -23,6 +23,7 @@ import { PipelineClient, PipelineStage } from "@/lib/types";
 const PIPELINE_STAGES: PipelineStage[] = [
   "Prospect",
   "Discovery Call",
+  "Audit Delivered",
   "Proposal Sent",
   "Pilot Active",
   "Retainer",
@@ -31,6 +32,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
 const STAGE_COLORS: Record<PipelineStage, string> = {
   Prospect: "bg-gray-100 border-gray-300",
   "Discovery Call": "bg-blue-50 border-blue-200",
+  "Audit Delivered": "bg-indigo-50 border-indigo-200",
   "Proposal Sent": "bg-yellow-50 border-yellow-200",
   "Pilot Active": "bg-orange-50 border-orange-200",
   Retainer: "bg-green-50 border-green-200",
@@ -39,15 +41,17 @@ const STAGE_COLORS: Record<PipelineStage, string> = {
 const STAGE_HEADER_COLORS: Record<PipelineStage, string> = {
   Prospect: "bg-gray-500",
   "Discovery Call": "bg-blue-500",
+  "Audit Delivered": "bg-indigo-500",
   "Proposal Sent": "bg-yellow-500",
   "Pilot Active": "bg-orange-500",
   Retainer: "bg-green-500",
 };
 
 const PACKAGE_COLORS: Record<string, string> = {
-  "AI Pilot": "bg-blue-100 text-blue-700",
-  "AI Operations": "bg-purple-100 text-purple-700",
-  "AI Care & Evolve": "bg-green-100 text-green-700",
+  "AI Readiness Audit": "bg-blue-100 text-blue-700",
+  "Core Automation Build": "bg-purple-100 text-purple-700",
+  "Enterprise Integration": "bg-rose-100 text-rose-700",
+  "Managed AI Infrastructure": "bg-green-100 text-green-700",
 };
 
 const SAMPLE_CLIENTS: PipelineClient[] = [
@@ -56,11 +60,11 @@ const SAMPLE_CLIENTS: PipelineClient[] = [
     company: "Müller Maschinenbau GmbH",
     contact: "Thomas Müller",
     email: "t.mueller@mueller-mb.de",
-    package: "AI Pilot",
-    value: 1200,
+    package: "AI Readiness Audit",
+    value: 1000,
     stage: "Discovery Call",
     notes:
-      "Interesse an E-Mail-Automatisierung. Fertigung, 45 Mitarbeiter. Call am 12.04.",
+      "Interesse an E-Mail-Automatisierung & DATEV-Sync. Fertigung, 45 Mitarbeiter. Audit-Termin am 12.04.",
     createdAt: "2026-03-15T09:00:00Z",
   },
   {
@@ -68,11 +72,11 @@ const SAMPLE_CLIENTS: PipelineClient[] = [
     company: "Steuerberatung Huber",
     contact: "Andrea Huber",
     email: "huber@stb-huber.at",
-    package: "AI Operations",
-    value: 3500,
+    package: "Core Automation Build",
+    value: 4500,
     stage: "Proposal Sent",
     notes:
-      "Dokumentenverarbeitung für Mandantenakten. Angebot versendet am 20.03.",
+      "Audit abgeschlossen. Dokumenten-Pipeline für Mandantenakten. Angebot versendet am 20.03.",
     createdAt: "2026-03-10T14:00:00Z",
   },
   {
@@ -80,11 +84,11 @@ const SAMPLE_CLIENTS: PipelineClient[] = [
     company: "SwissShop AG",
     contact: "Lukas Bernhard",
     email: "l.bernhard@swissshop.ch",
-    package: "AI Care & Evolve",
-    value: 1000,
+    package: "Managed AI Infrastructure",
+    value: 800,
     stage: "Retainer",
     notes:
-      "Kundensupport-Bot live seit Jan 2026. Monatliches Check-in läuft gut.",
+      "Kundensupport-Bot live seit Jan 2026. Hetzner-Hosting aktiv. Monatliches Check-in läuft gut.",
     createdAt: "2026-01-01T10:00:00Z",
   },
   {
@@ -92,11 +96,11 @@ const SAMPLE_CLIENTS: PipelineClient[] = [
     company: "Bäckerei Schneider KG",
     contact: "Maria Schneider",
     email: "maria@baeckerei-schneider.de",
-    package: "AI Pilot",
-    value: 900,
+    package: "AI Readiness Audit",
+    value: 800,
     stage: "Prospect",
     notes:
-      "Webformular-Anfrage. Will Bestellungsverwaltung automatisieren. Noch kein Call.",
+      "Francesca-Demo-Anfrage. Will Bestellungsverwaltung automatisieren. Noch kein Audit geplant.",
     createdAt: "2026-03-28T16:00:00Z",
   },
   {
@@ -104,12 +108,24 @@ const SAMPLE_CLIENTS: PipelineClient[] = [
     company: "Logistik Zentrum Rhein GmbH",
     contact: "Stefan Braun",
     email: "s.braun@lzr.de",
-    package: "AI Operations",
-    value: 4200,
+    package: "Core Automation Build",
+    value: 5500,
     stage: "Pilot Active",
     notes:
-      "Pilot-Phase: Frachtdokumenten-Extraktion. Live seit 01.04., erste Ergebnisse positiv.",
+      "Pilot-Phase: Frachtdokumenten-Extraktion auf Hetzner. Live seit 01.04., erste Ergebnisse positiv.",
     createdAt: "2026-03-01T08:00:00Z",
+  },
+  {
+    id: "c6",
+    company: "Gastronomie Gruppe Rhein",
+    contact: "Klaus Weber",
+    email: "k.weber@ggr.de",
+    package: "AI Readiness Audit",
+    value: 1200,
+    stage: "Audit Delivered",
+    notes:
+      "Audit abgeliefert 28.03. Empfehlung: Reservierungsbot + Lieferantenrechnungen. Warten auf Entscheidung.",
+    createdAt: "2026-03-20T11:00:00Z",
   },
 ];
 
@@ -134,7 +150,7 @@ function AddClientModal({ onAdd, onClose }: AddClientModalProps) {
     company: "",
     contact: "",
     email: "",
-    package: "AI Pilot" as PipelineClient["package"],
+    package: "AI Readiness Audit" as PipelineClient["package"],
     value: "",
     stage: "Prospect" as PipelineStage,
     notes: "",
@@ -243,9 +259,10 @@ function AddClientModal({ onAdd, onClose }: AddClientModalProps) {
                 }
                 className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
               >
-                <option value="AI Pilot">AI Pilot</option>
-                <option value="AI Operations">AI Operations</option>
-                <option value="AI Care & Evolve">AI Care & Evolve</option>
+                <option value="AI Readiness Audit">AI Readiness Audit</option>
+                <option value="Core Automation Build">Core Automation Build</option>
+                <option value="Enterprise Integration">Enterprise Integration</option>
+                <option value="Managed AI Infrastructure">Managed AI Infrastructure</option>
               </select>
             </div>
             <div>
