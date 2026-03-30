@@ -12,7 +12,7 @@ export interface Lead {
   email: string;
   phone?: string;
   message: string;
-  package?: "starter" | "growth" | "retainer";
+  package?: "audit" | "build" | "enterprise" | "managed";
   createdAt: string;
 }
 
@@ -21,7 +21,11 @@ export interface PipelineClient {
   company: string;
   contact: string;
   email: string;
-  package: "AI Pilot" | "AI Operations" | "AI Care & Evolve";
+  package:
+    | "AI Readiness Audit"
+    | "Core Automation Build"
+    | "Enterprise Integration"
+    | "Managed AI Infrastructure";
   value: number;
   stage: PipelineStage;
   notes: string;
@@ -31,6 +35,7 @@ export interface PipelineClient {
 export type PipelineStage =
   | "Prospect"
   | "Discovery Call"
+  | "Audit Delivered"
   | "Proposal Sent"
   | "Pilot Active"
   | "Retainer";
