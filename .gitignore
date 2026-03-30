@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Build artifacts
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Environment
+.env.local
+.env*.local
+
+# Leads data (contains user-submitted info)
+leads.json
+
+# OS
+.DS_Store
